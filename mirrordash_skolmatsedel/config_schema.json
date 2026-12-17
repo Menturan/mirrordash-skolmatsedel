@@ -8,7 +8,8 @@
     "schools": {
       "type": "array",
       "title": "Schools",
-      "description": "The schools to show. Pick the provider (where the school publishes its menu), then the municipality and the school.",
+      "description": "The schools to show.",
+      "help": "Pick the provider (where the school publishes its menu), then the municipality and the school.",
       "default": [],
       "items": {
         "type": "object",
@@ -20,7 +21,8 @@
             "enum": ["skolmaten", "mateo"],
             "enum_titles": ["Skolmaten", "Mateo"],
             "title": "Provider",
-            "description": "Where the school's menu is published: skolmaten.se or Mateo. If you can't find the school in one, try the other."
+            "description": "Where the school publishes its menu.",
+            "help": "Skolmaten is skolmaten.se. If you can't find the school with one provider, try the other."
           },
           "municipality": {
             "type": "object",
@@ -37,7 +39,8 @@
           "short_name": {
             "type": "string",
             "title": "Short name",
-            "description": "Optional. Shown instead of the school's name, for example a child's name. Leave empty to show the school's name.",
+            "description": "Optional. Empty: the school's name.",
+            "help": "Shown instead of the school's name, for example a child's name. Leave empty to show the school's name.",
             "maxLength": 40
           }
         },
@@ -50,7 +53,7 @@
       "minimum": 1,
       "maximum": 10,
       "title": "Days to show",
-      "description": "How many school days to show, counted from the first day shown.",
+      "description": "School days to show, from the first day shown.",
       "help": "Weekends are skipped. Days without a menu are left out. Skolmaten publishes only the current week, so with Skolmaten you see at most the days left of this week; Mateo publishes further ahead."
     },
     "after_lunch": {
